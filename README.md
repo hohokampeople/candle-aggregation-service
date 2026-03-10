@@ -58,7 +58,7 @@ This is the simplest way to get the service and its database up and running.
     This command will build the Java application's Docker image and start both the app and db services defined in docker-compose.yml.
 
     ```bash
-    docker compose up --build
+    docker compose up --build or docker compose up --build -d
 
 ### Accessing the History API
 
