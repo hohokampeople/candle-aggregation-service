@@ -1,0 +1,50 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  flyway:
+    locations: classpath:db/migration
+
+async:
+  bid-ask-event:
+    executor:
+      core-pool-size: 10
+      max-pool-size: 20
+      queue-capacity: 50000
+      thread-name-prefix: bid-ask-worker-
+
+market:
+  data:
+    publisher:
+      symbols:
+        - BTC-USD
+        - ETH-USD
+        - SOL-USD
+        - ADA-USD
+    intervals:
+        - 1s
+        - 5s
+        - 1m
+        - 15m
+        - 1h
+
+candle:
+  flush-rate: 1000
+
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  info:
+    title: Candle Aggregation Service API
+    description: "API for aggregating real-time financial data into candlestick charts."
+    version: "v1.0.0"
